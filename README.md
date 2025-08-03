@@ -7,6 +7,8 @@
 
 A next-generation ESLint plugin that helps you use vanilla-extract sprinkles more effectively by detecting when you should use predefined sprinkles properties instead of inline styles.
 
+> ⚠️ **Warning**: This package is an ESM version of the existing sprinkles-lint package, created with the assistance of Claude Code. It is currently a work in progress and not yet production-ready.
+
 ## ✨ Features
 
 - 🎯 **ESM First** - Built with modern ES modules
@@ -20,15 +22,15 @@ A next-generation ESLint plugin that helps you use vanilla-extract sprinkles mor
 
 ## 🆚 Comparison with Legacy Version
 
-| Feature | Legacy (`eslint-plugin-sprinkles-lint`) | Modern (`@sprinkles-lint/eslint-plugin`) |
-|---------|----------------------------------------|------------------------------------------|
-| **Module System** | CommonJS | ESM |
-| **ESLint Version** | 8.x | 8.21.0+ (optimized for 9.x) |
-| **Configuration** | Legacy + Flat config | Flat config native |
-| **Node.js Support** | 14+ | 18.18.0+ |
-| **Error Messages** | Basic | Enhanced with context |
-| **Auto-fixing** | Basic | Advanced with validation |
-| **Performance** | Good | Optimized for modern runtimes |
+| Feature             | Legacy (`eslint-plugin-sprinkles-lint`) | Modern (`@sprinkles-lint/eslint-plugin`) |
+| ------------------- | --------------------------------------- | ---------------------------------------- |
+| **Module System**   | CommonJS                                | ESM                                      |
+| **ESLint Version**  | 8.x                                     | 8.21.0+ (optimized for 9.x)              |
+| **Configuration**   | Legacy + Flat config                    | Flat config native                       |
+| **Node.js Support** | 14+                                     | 18.18.0+                                 |
+| **Error Messages**  | Basic                                   | Enhanced with context                    |
+| **Auto-fixing**     | Basic                                   | Advanced with validation                 |
+| **Performance**     | Good                                    | Optimized for modern runtimes            |
 
 ## 📦 Installation
 
@@ -51,16 +53,16 @@ pnpm add --save-dev @sprinkles-lint/eslint-plugin
 // sprinkles.config.js
 export const properties = {
   color: {
-    'blue-500': '#3b82f6',
-    'red-500': '#ef4444',
-    'gray-100': '#f3f4f6',
+    "blue-500": "#3b82f6",
+    "red-500": "#ef4444",
+    "gray-100": "#f3f4f6",
   },
   padding: [0, 4, 8, 12, 16, 24, 32],
   margin: [0, 4, 8, 12, 16, 24, 32],
   fontSize: [12, 14, 16, 18, 24],
 };
 
-export const shorthands = ['px', 'py', 'mx', 'my'];
+export const shorthands = ["px", "py", "mx", "my"];
 
 export default { properties, shorthands };
 ```
@@ -69,20 +71,20 @@ export default { properties, shorthands };
 
 ```javascript
 // eslint.config.js
-import sprinklesLint from '@sprinkles-lint/eslint-plugin';
+import sprinklesLint from "@sprinkles-lint/eslint-plugin";
 
 export default [
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
     plugins: {
-      "sprinkles": sprinklesLint,
+      sprinkles: sprinklesLint,
     },
     rules: {
       "sprinkles/use-declared-properties": [
         "error",
         {
-          configPath: './sprinkles.config.js'
-        }
+          configPath: "./sprinkles.config.js",
+        },
       ],
     },
   },
@@ -93,7 +95,7 @@ export default [
 
 ```javascript
 // eslint.config.js
-import sprinklesLint from '@sprinkles-lint/eslint-plugin';
+import sprinklesLint from "@sprinkles-lint/eslint-plugin";
 
 export default [
   {
@@ -102,8 +104,8 @@ export default [
     rules: {
       ...sprinklesLint.configs.recommended.rules,
       "sprinkles/use-declared-properties": [
-        "error", 
-        { configPath: './sprinkles.config.js' }
+        "error",
+        { configPath: "./sprinkles.config.js" },
       ],
     },
   },
@@ -116,10 +118,10 @@ export default [
 
 ```typescript
 interface RuleOptions {
-  configPath: string;        // Path to sprinkles config (required)
-  severity?: 'error' | 'warn'; // Rule severity (default: 'error')
-  autoFix?: boolean;         // Enable auto-fixing (default: true)
-  strictMode?: boolean;      // Enable strict mode (default: false)
+  configPath: string; // Path to sprinkles config (required)
+  severity?: "error" | "warn"; // Rule severity (default: 'error')
+  autoFix?: boolean; // Enable auto-fixing (default: true)
+  strictMode?: boolean; // Enable strict mode (default: false)
 }
 ```
 
@@ -137,9 +139,9 @@ Detects when you should use sprinkles properties instead of inline CSS.
 
 ```javascript
 const styles = style({
-  color: '#3b82f6',      // Should use sprinkles
-  padding: 16,           // Should use sprinkles
-  fontSize: 14,          // Should use sprinkles
+  color: "#3b82f6", // Should use sprinkles
+  padding: 16, // Should use sprinkles
+  fontSize: 14, // Should use sprinkles
 });
 ```
 
@@ -147,32 +149,34 @@ const styles = style({
 
 ```javascript
 const styles = sprinkles({
-  color: 'blue-500',     // Using sprinkles
-  padding: 16,           // Using sprinkles
-  fontSize: 14,          // Using sprinkles
+  color: "blue-500", // Using sprinkles
+  padding: 16, // Using sprinkles
+  fontSize: 14, // Using sprinkles
 });
 ```
 
 ### 🔄 Auto-fixing Examples
 
 **Before:**
+
 ```javascript
 const buttonStyle = style({
-  backgroundColor: '#ef4444',
+  backgroundColor: "#ef4444",
   padding: 16,
   borderRadius: 8,
   fontSize: 14,
-  cursor: 'pointer',
+  cursor: "pointer",
 });
 ```
 
 **After:**
+
 ```javascript
 const buttonStyle = sprinkles({
-  backgroundColor: 'red-500',
+  backgroundColor: "red-500",
   padding: 16,
   fontSize: 14,
-  cursor: 'pointer',
+  cursor: "pointer",
 });
 ```
 
@@ -184,27 +188,27 @@ const buttonStyle = sprinkles({
 // ❌ Before
 const mixedStyle = style([
   {
-    backgroundColor: '#3b82f6',  // Should be in sprinkles
-    padding: 16,                 // Should be in sprinkles
+    backgroundColor: "#3b82f6", // Should be in sprinkles
+    padding: 16, // Should be in sprinkles
   },
   {
-    '&:hover': {
-      opacity: 0.8,              // Custom CSS (stays in style)
-    }
-  }
+    "&:hover": {
+      opacity: 0.8, // Custom CSS (stays in style)
+    },
+  },
 ]);
 
 // ✅ After (auto-fixed)
 const mixedStyle = style([
   sprinkles({
-    backgroundColor: 'blue-500',
+    backgroundColor: "blue-500",
     padding: 16,
   }),
   {
-    '&:hover': {
+    "&:hover": {
       opacity: 0.8,
-    }
-  }
+    },
+  },
 ]);
 ```
 
@@ -214,10 +218,10 @@ const mixedStyle = style([
 // ❌ Before
 const buttonRecipe = recipe({
   base: {
-    padding: 16,           // Should use sprinkles
-    fontSize: 14,          // Should use sprinkles
-    borderStyle: 'solid',  // Custom CSS
-  }
+    padding: 16, // Should use sprinkles
+    fontSize: 14, // Should use sprinkles
+    borderStyle: "solid", // Custom CSS
+  },
 });
 
 // ✅ After (auto-fixed)
@@ -228,9 +232,9 @@ const buttonRecipe = recipe({
       fontSize: 14,
     }),
     {
-      borderStyle: 'solid',
-    }
-  ]
+      borderStyle: "solid",
+    },
+  ],
 });
 ```
 
@@ -240,25 +244,25 @@ const buttonRecipe = recipe({
 // ❌ Before
 const variants = styleVariants({
   primary: {
-    backgroundColor: '#3b82f6',  // Should use sprinkles
-    color: '#ffffff',            // Should use sprinkles
+    backgroundColor: "#3b82f6", // Should use sprinkles
+    color: "#ffffff", // Should use sprinkles
   },
   secondary: {
-    backgroundColor: '#6b7280',  // Should use sprinkles
-    color: '#ffffff',            // Should use sprinkles
-  }
+    backgroundColor: "#6b7280", // Should use sprinkles
+    color: "#ffffff", // Should use sprinkles
+  },
 });
 
 // ✅ After (auto-fixed)
 const variants = styleVariants({
   primary: sprinkles({
-    backgroundColor: 'blue-500',
-    color: 'white',
+    backgroundColor: "blue-500",
+    color: "white",
   }),
   secondary: sprinkles({
-    backgroundColor: 'gray-500',
-    color: 'white',
-  })
+    backgroundColor: "gray-500",
+    color: "white",
+  }),
 });
 ```
 
@@ -307,27 +311,29 @@ npm install --save-dev @sprinkles-lint/eslint-plugin
 ### 2. Update your configuration
 
 **Old (.eslintrc.js):**
+
 ```javascript
 module.exports = {
-  plugins: ['sprinkles-lint'],
+  plugins: ["sprinkles-lint"],
   rules: {
-    'sprinkles-lint/no-use-style-declared-sprinkles': 'error',
+    "sprinkles-lint/no-use-style-declared-sprinkles": "error",
   },
 };
 ```
 
 **New (eslint.config.js):**
+
 ```javascript
-import sprinklesLint from '@sprinkles-lint/eslint-plugin';
+import sprinklesLint from "@sprinkles-lint/eslint-plugin";
 
 export default [
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
     plugins: {
-      "sprinkles": sprinklesLint,
+      sprinkles: sprinklesLint,
     },
     rules: {
-      "sprinkles/use-declared-properties": 'error',
+      "sprinkles/use-declared-properties": "error",
     },
   },
 ];

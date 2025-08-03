@@ -1,0 +1,76 @@
+{
+  "name": "@sprinkles-lint/eslint-plugin",
+  "version": "1.0.0",
+  "description": "Modern ESM ESLint plugin for vanilla-extract sprinkles with enhanced features",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./configs": {
+      "types": "./dist/configs/index.d.ts",
+      "import": "./dist/configs/index.js"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "eslint.config.js"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "test": "npm run build && vitest run",
+    "test:watch": "npm run build && vitest",
+    "test:unit": "vitest run src/**/*.test.ts",
+    "lint": "eslint src/",
+    "dev": "tsc --watch",
+    "validate": "npm run build && node scripts/validate-plugin.js",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run test && npm run validate"
+  },
+  "keywords": [
+    "eslint",
+    "plugin",
+    "vanilla-extract",
+    "sprinkles",
+    "lint",
+    "esm",
+    "flat-config",
+    "modern",
+    "typescript"
+  ],
+  "author": "Sangminnn <psm0102psm@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "peerDependencies": {
+    "eslint": ">=8.21.0"
+  },
+  "devDependencies": {
+    "@types/eslint": "^8.56.0",
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/rule-tester": "^6.0.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sangminnn/sprinkles-lint-esm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Sangminnn/sprinkles-lint-esm/issues"
+  },
+  "homepage": "https://github.com/Sangminnn/sprinkles-lint-esm#readme"
+}
